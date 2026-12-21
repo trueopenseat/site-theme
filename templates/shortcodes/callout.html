@@ -1,0 +1,22 @@
+{#- A note, tip, warning or danger. The kind is said in words and shown by an icon, never by colour alone. -#}
+{%- if kind == "note" -%}{%- set word = "Note" -%}
+{%- elif kind == "tip" -%}{%- set word = "Tip" -%}
+{%- elif kind == "warning" -%}{%- set word = "Warning" -%}
+{%- elif kind == "danger" -%}{%- set word = "Danger" -%}
+{%- else -%}{{ throw(message="callout: kind must be note, tip, warning or danger, not " ~ kind) }}
+{%- endif -%}
+<div class="callout {{ kind }}" role="note" aria-labelledby="callout-{{ nth }}">
+  <p class="callout-title" id="callout-{{ nth }}">
+    {%- if kind == "warning" %}
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5 17 16H1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7v4M9 13.2v.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    {%- elif kind == "danger" %}
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 1.5h6L16.5 6v6L12 16.5H6L1.5 12V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.5 6.5l5 5M11.5 6.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    {%- elif kind == "tip" %}
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.8a5 5 0 0 0-2.8 9.1c.5.4.8 1 .8 1.6v.5h4v-.5c0-.6.3-1.2.8-1.6A5 5 0 0 0 9 1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.2 15.6h3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    {%- else %}
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 8v5M9 5.2v.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    {%- endif %}
+    {{ title | default(value=word) }}
+  </p>
+  <div class="callout-body">{{ body | markdown | safe }}</div>
+</div>

@@ -182,3 +182,5 @@ td:first-child { white-space: nowrap; }
   body { background: #fff; color: #000; }
   a { color: inherit; }
 }
+
+.version-note { margin: 1rem 0; padding: 0.4rem 0.8rem; border: 1px solid var(--os-line-strong); border-radius: 6px; background: var(--os-dev-bg); color: var(--os-dev-fg); font-size: 0.92rem; }

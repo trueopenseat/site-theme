@@ -1,0 +1,9 @@
+{#- Says which version the reader is on. theme.js adds the newest version to a release page. -#}
+{%- set build = load_data(path="data/build.toml", required=false) -%}
+{%- if build -%}
+{%- if build.version == "dev" -%}
+<p class="version-note">Unreleased: this describes <code>main</code>.</p>
+{%- else -%}
+<p class="version-note" data-version="{{ build.version }}"{% if build.site_root %} data-site-root="{{ build.site_root }}"{% endif %}>This is version {{ build.version }}.</p>
+{%- endif -%}
+{%- endif -%}

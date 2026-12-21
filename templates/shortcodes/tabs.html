@@ -1,0 +1,11 @@
+{#- Alternatives, such as two operating systems. Panels are separated by a line "<!-- next tab -->". -#}
+{%- set names = labels | split(pat="|") -%}
+{%- set panels = body | split(pat="<!-- next tab -->") -%}
+<div class="tabs">
+  {%- for panel in panels %}
+  <section class="tab-panel">
+    <h3>{{ names | nth(n=loop.index0) | trim }}</h3>
+    {{ panel | markdown | safe }}
+  </section>
+  {%- endfor %}
+</div>

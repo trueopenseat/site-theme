@@ -14,6 +14,10 @@ edit_url = "https://docs.example.test/source/"
 
 Nothing has been released: you build from source, or build the package yourself. The [README](@/reference/hub-toml.md) says what has been verified and what has not; [Platforms](@/start/long.md) says on which systems.
 
+{% callout(kind="warning") %}
+**The `process` backend is for testing only.** It runs every application, and every package installation, as the Hub's own user, with no sandbox. It gives no isolation between applications, and none between an application and the Hub. The quick start uses it because it needs no root and no systemd.
+{% end %}
+
 **The `systemd` backend is the one for real use.** It needs systemd 252 or later, and the packages `passt` and `libnss-systemd`. `openseat-hub check` has the root helper attempt every forbidden action on your host and tells you which protections hold there.
 
 ## Quick start for evaluation
@@ -66,6 +70,10 @@ What the keys do:
 | `content.domain` | The domain of the spaces. A space named `hello` is served at `hello.apps.test`. It must differ from `hub_host`. |
 | `allow_insecure_cookies` | Lets the Hub work over plain HTTP, and print `http://` addresses that include the port. |
 | `[[backends]]` | Selects the testing backend. Without it the Hub uses the `systemd` backend, which needs the helper. |
+
+{% callout(kind="note") %}
+`apps.test` does not resolve in DNS. This guide reaches the space with a `Host` header instead. See [Using a browser](@/start/long.md) for names that resolve.
+{% end %}
 
 ### 4. Check the configuration
 
