@@ -206,6 +206,16 @@ check("Enter in the search field keeps the query", async () => {
   await context.close();
 });
 
+check("a subsection appears in the sidebar and the pager walks to it", async () => {
+  const { page, context } = await visit(`${CHECK_ROOT}dev/project/about/`);
+  const links = await page.locator("#sidebar a").evaluateAll((as) => as.map((a) => [a.textContent.trim(), a.getAttribute("href")]));
+  expect(links.some(([t, h]) => t === "Changelog" && h === `${CHECK_ROOT}dev/project/changelog/`), "the changelog subsection is not in the sidebar");
+  eq((await page.locator(".pager a.next").textContent()).replace("Next", "").trim(), "Changelog", "next");
+  const f = await page.locator(".site-footer a", { hasText: "Changelog" }).getAttribute("href");
+  eq(f, `${CHECK_ROOT}dev/project/changelog/`, "footer link resolved");
+  await context.close();
+});
+
 check("a release page names the newest version", async () => {
   const tmp = mkdtempSync(join(tmpdir(), "release-"));
   mkdirSync(join(tmp, "sample"));

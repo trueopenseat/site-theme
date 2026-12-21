@@ -23,7 +23,7 @@ In the product's `config.toml` (`theme = "site-theme"`), under `[extra]`:
 | `repository` | Address of the source; gives the "Source" button and footer link. |
 | `licence` | Licence name, shown in the footer. |
 | `owner` | Copyright holder, shown in the footer. |
-| `footer_links` | List of `{ title, url }` shown in the footer. |
+| `footer_links` | List of `{ title, url }` shown in the footer. A `url` that starts with `http:`, `https:` or `//` is used as written; any other is resolved with `get_url`, so it may be an `@/` path to a content file (`@/project/changelog/_index.md`) or a site-relative path (`/reference/hub-toml/`). |
 | `accent_light`, `accent_dark` | Product accent colours, written as `accent.css` by `contrast.mjs --write-accent`. Each must pass the contrast check. |
 | `products` | List of `{ name, url }`. With two or more, the header gets a "Products" menu. |
 | `entry_points` | List of `{ title, path, text }`: the cards of the landing page; `path` is like `@/start/install.md`. |

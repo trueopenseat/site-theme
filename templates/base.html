@@ -82,7 +82,7 @@
   <div class="inner">
     <span>{{ config.extra.product | default(value=config.title) }}{% if config.extra.licence %} · {{ config.extra.licence }}{% endif %}{% if config.extra.owner %} · © {{ config.extra.owner }}{% endif %}</span>
     <span>
-      {%- if config.extra.footer_links %}{% for l in config.extra.footer_links %}<a href="{{ l.url | safe }}">{{ l.title }}</a>{% if not loop.last or build and build.site_root %} · {% endif %}{% endfor %}{% endif -%}
+      {%- if config.extra.footer_links %}{% for l in config.extra.footer_links %}<a href="{% if l.url is starting_with("http:") or l.url is starting_with("https:") or l.url is starting_with("//") %}{{ l.url | safe }}{% else %}{{ get_url(path=l.url, trailing_slash=l.url is ending_with("/")) | safe }}{% endif %}">{{ l.title | default(value=l.name) }}</a>{% if not loop.last or build and build.site_root %} · {% endif %}{% endfor %}{% endif -%}
       {%- if build and build.site_root %}<a href="{{ build.site_root | trim_end_matches(pat="/") | safe }}/versions/">All versions</a>{% endif -%}
       {%- if config.extra.repository %}<span class="footer-source"> · <a href="{{ config.extra.repository | safe }}">Source</a></span>{% endif -%}
     </span>

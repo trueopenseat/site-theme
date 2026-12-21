@@ -26,8 +26,8 @@ repository = "https://docs.example.test/source/"
 licence = "Apache-2.0"
 owner = "trueseat"
 footer_links = [
-  { title = "Changelog", url = "https://docs.example.test/dev/reference/hub-toml/" },
-  { title = "Security", url = "https://docs.example.test/dev/reference/hub-toml/" },
+  { title = "Changelog", url = "@/project/changelog/_index.md" },
+  { title = "Security", url = "/reference/hub-toml/" },
 ]
 products = [
   { name = "OpenSeat Hub", url = "https://docs.example.test/hub/" },

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Inline code wraps instead of making the page scroll sideways at 320 px.
+- The sidebar and the previous and next links list a section's subsections too (after its pages; Zola gives templates no weight to merge by). A subsection links to its index.
+- `footer_links` addresses that are not `http:`, `https:` or `//` are resolved with `get_url`: `@/` paths and site-relative paths work.
+
 ## 0.1.0
 
 First release.
