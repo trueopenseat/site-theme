@@ -30,7 +30,7 @@
     <select class="version" id="version" data-site-root="{{ build.site_root | trim_end_matches(pat="/") }}/" data-current="{{ build.version }}">
       <option selected>{{ build.version }}</option>
     </select>
-    <button class="btn version-go" type="button">Go</button>
+    <button class="btn version-go" type="button" aria-label="Go to the chosen version">Go</button>
   </div>
   {%- endif %}
   <div class="search" role="search">
