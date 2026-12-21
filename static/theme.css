@@ -3,7 +3,7 @@
 /* ---- Base ---------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { font: 16px/1.6 var(--os-font); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; color: var(--os-fg); background: var(--os-bg); overflow-wrap: break-word; }
+body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; color: var(--os-fg); background: var(--os-bg); overflow-wrap: break-word; }
 a { color: var(--os-link); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--os-focus); outline-offset: 2px; border-radius: 2px; }
@@ -45,7 +45,7 @@ img { max-width: 100%; height: auto; }
 /* ---- Layout -------------------------------------------------------------- */
 .layout {
   display: grid; grid-template-columns: 16rem minmax(0, 1fr) 14rem; gap: 2rem;
-  max-width: 88rem; margin: 0 auto; padding: 0 1rem;
+  max-width: 88rem; margin: 0 auto; padding: 0 1rem; width: 100%; flex: 1;
 }
 .layout.no-toc { grid-template-columns: 16rem minmax(0, 1fr); }
 .sidebar { position: sticky; top: 3.6rem; align-self: start; max-height: calc(100vh - 3.6rem); overflow-y: auto; padding: 1.25rem 0 2rem; }

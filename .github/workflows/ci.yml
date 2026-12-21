@@ -1,0 +1,109 @@
+name: ci
+
+on:
+  push:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CHECK_ROOT: https://docs.example.test/
+
+jobs:
+  theme:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Zola, Pagefind and lychee
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/tools"
+          dl="$(mktemp -d)"
+          base="https://github.com"
+
+          curl -sSfL -o "$dl/zola.tar.gz" "$base/getzola/zola/releases/download/v0.22.0/zola-v0.22.0-x86_64-unknown-linux-gnu.tar.gz"
+          echo "f1d491f8956b94384c27d75cb6b2bf60d3916d1ade9564bcbfe7c03f0258aebf  $dl/zola.tar.gz" | sha256sum --check
+          tar -xzf "$dl/zola.tar.gz" -C "$HOME/tools" zola
+
+          curl -sSfL -o "$dl/pagefind.tar.gz" "$base/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-x86_64-unknown-linux-musl.tar.gz"
+          echo "004d40c9a644c995dadc42b8031196c6f17e7a6dacf9a6c15c63286dd6ead5f2  $dl/pagefind.tar.gz" | sha256sum --check
+          tar -xzf "$dl/pagefind.tar.gz" -C "$HOME/tools" pagefind
+
+          curl -sSfL -o "$dl/lychee.tar.gz" "$base/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a  $dl/lychee.tar.gz" | sha256sum --check
+          tar -xzf "$dl/lychee.tar.gz" -C "$HOME/tools" --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+
+          echo "$HOME/tools" >> "$GITHUB_PATH"
+          "$HOME/tools/zola" --version
+          "$HOME/tools/pagefind" --version
+          "$HOME/tools/lychee" --version
+
+      - name: Contrast tests and check
+        run: |
+          node --test checks/*.test.mjs
+          node checks/contrast.mjs
+
+      - name: Structure of the sample
+        run: checks/site.sh zola
+
+      - name: Build the sample
+        run: zola --root sample build --base-url "${CHECK_ROOT}dev/" --output-dir "$PWD/sample/public" --force
+
+      - name: Index the sample
+        run: pagefind --site sample/public
+
+      - name: Check the links of the sample
+        run: |
+          out="$PWD/sample/public"
+          lychee --offline --no-progress \
+            --remap "^${CHECK_ROOT}dev/ file://$out/" \
+            --index-files index.html --include-fragments \
+            --exclude "^${CHECK_ROOT}" \
+            "$out"/*.html "$out"/*/*.html "$out"/*/*/*.html
+
+      - name: Install Playwright
+        run: |
+          npm install --global playwright@1.63.0
+          playwright install --with-deps chromium
+
+      - name: Behaviour
+        run: NODE_PATH="$(npm root -g)" ZOLA="$(command -v zola)" node checks/behaviour.mjs
+
+      - name: Accessibility
+        run: |
+          NODE_PATH="$(npm root -g)" node checks/a11y.mjs --root "$CHECK_ROOT" --dir sample/public \
+            --pages dev/,dev/start/install/,dev/start/long/,dev/start/generated/,dev/start/systems/,dev/reference/hub-toml/,dev/404.html
+
+      - name: Screenshots
+        run: |
+          NODE_PATH="$(npm root -g)" node checks/screenshots.mjs --root "$CHECK_ROOT" --dir sample/public \
+            --pages dev/start/install/,dev/start/long/ --out "$PWD/shots"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots
+
+  main-website:
+    # The tokens against the main website's. Set the repository variable MAIN_WEBSITE_REPOSITORY
+    # to the main website's public repository, as owner/name; without it the job does nothing.
+    if: ${{ vars.MAIN_WEBSITE_REPOSITORY != '' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.MAIN_WEBSITE_REPOSITORY }}
+          path: main-website
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node checks/contrast.mjs --main-website main-website/sass/style.scss
