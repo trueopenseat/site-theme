@@ -28,7 +28,7 @@
       {%- if page.extra.edit_url and not page.extra.generated %} · <a href="{{ page.extra.edit_url | safe }}">Edit this page</a>{% endif -%}
     </span>
     <span>
-      {%- if build %}Version {{ build.version }}{% if build.commit %} · built from commit {{ build.commit }}{% endif %}{% endif -%}
+      {%- if build %}Version {{ build.version }}{% if build.commit %} · built from commit <span title="{{ build.commit }}">{{ build.commit | truncate(length=12, end="") }}</span>{% endif %}{% endif -%}
     </span>
   </div>
   {{ nav::pager(current_url=page.permalink) }}
