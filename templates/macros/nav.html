@@ -1,0 +1,51 @@
+{# The sidebar, the breadcrumbs and the previous and next links. #}
+{% macro sidebar(current_url) %}
+{%- set root = get_section(path="_index.md") -%}
+<nav class="sidebar" id="sidebar" aria-label="Documentation">
+  {%- for sp in root.subsections %}
+  {%- set s = get_section(path=sp) %}
+  <p class="nav-title"><a href="{{ s.permalink | safe }}"{% if s.permalink == current_url %} aria-current="page"{% endif %}>{{ s.extra.nav_title | default(value=s.title) }}</a></p>
+  <ul>
+    {%- for p in s.pages %}
+    <li><a href="{{ p.permalink | safe }}"{% if p.permalink == current_url %} aria-current="page"{% endif %}>{{ p.extra.nav_title | default(value=p.title) }}{% if p.extra.generated %} <span class="gen">generated</span>{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</nav>
+{% endmacro sidebar %}
+
+{% macro breadcrumbs(ancestors, title, version) %}
+<nav class="crumbs" aria-label="Breadcrumb">
+  {%- if version %}<span class="status">{{ version }}</span> {% endif -%}
+  {%- for a in ancestors %}
+  {%- set s = get_section(path=a) %}
+  <a href="{{ s.permalink | safe }}">{% if loop.first %}Docs{% else %}{{ s.extra.nav_title | default(value=s.title) }}{% endif %}</a> <span aria-hidden="true">›</span>
+  {% endfor -%}
+  <span>{{ title }}</span>
+</nav>
+{% endmacro breadcrumbs %}
+
+{% macro pager(current_url) %}
+{%- set root = get_section(path="_index.md") -%}
+{%- set_global flat = [] -%}
+{%- for sp in root.subsections %}
+  {%- set s = get_section(path=sp) %}
+  {%- for p in s.pages %}{% set_global flat = flat | concat(with=p) %}{% endfor %}
+{%- endfor %}
+{%- set_global idx = -1 -%}
+{%- for p in flat %}{% if p.permalink == current_url %}{% set_global idx = loop.index0 %}{% endif %}{% endfor %}
+{%- if idx >= 0 %}
+<nav class="pager" aria-label="Previous and next page">
+  {%- if idx > 0 %}
+  {%- set prev = flat | nth(n=idx - 1) %}
+  <a class="prev" href="{{ prev.permalink | safe }}"><span>Previous</span>{{ prev.extra.nav_title | default(value=prev.title) }}</a>
+  {%- else %}
+  <a class="prev" href="{{ get_url(path='@/_index.md') | safe }}"><span>Previous</span>Home</a>
+  {%- endif %}
+  {%- if idx + 1 < flat | length %}
+  {%- set next = flat | nth(n=idx + 1) %}
+  <a class="next" href="{{ next.permalink | safe }}"><span>Next</span>{{ next.extra.nav_title | default(value=next.title) }}</a>
+  {%- endif %}
+</nav>
+{%- endif %}
+{% endmacro pager %}

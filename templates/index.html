@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }}{% endblock title %}
+{% block layout_class %} no-toc{% endblock layout_class %}
+{% block content %}
+<article data-pagefind-body>
+  {%- block home_hero %}
+  <h1>{{ section.title }}</h1>
+  <div class="lead">{{ section.content | safe }}</div>
+  {%- endblock home_hero %}
+</article>
+{% endblock content %}

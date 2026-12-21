@@ -1,0 +1,76 @@
+{%- import "macros/wordmark.html" as wm -%}
+{%- import "macros/nav.html" as nav -%}
+{%- import "macros/toc.html" as tocm -%}
+{%- set build = load_data(path="data/build.toml", required=false) -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.title }}{% endblock title %}{% if config.extra.product_label %} · {{ config.extra.product_label }}{% endif %}</title>
+  <meta name="description" content="{% block description %}{{ config.description | default(value='') }}{% endblock description %}">
+  <script src="{{ get_url(path='theme-init.js') | safe }}"></script>
+  <link rel="stylesheet" href="{{ get_url(path='tokens.css') | safe }}">
+  <link rel="stylesheet" href="{{ get_url(path='theme.css') | safe }}">
+  {%- if config.extra.accent_light %}
+  <link rel="stylesheet" href="{{ get_url(path='accent.css') | safe }}">
+  {%- endif %}
+  {%- block head_extra %}{% endblock head_extra %}
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+
+<header class="site-header">
+  {{ wm::wordmark(config=config) }}
+  {%- if build and build.site_root %}
+  <div class="version-switch">
+    <label class="visually-hidden" for="version">Version</label>
+    <select class="version" id="version" data-site-root="{{ build.site_root }}" data-current="{{ build.version }}">
+      <option selected>{{ build.version }}</option>
+    </select>
+  </div>
+  {%- endif %}
+  {%- block search %}{% endblock search %}
+  <div class="header-tools">
+    <button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Menu
+    </button>
+    <button class="btn theme-toggle" type="button" id="theme-toggle">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
+      <span class="label-text">Theme:</span> <span id="theme-name" aria-live="polite">auto</span>
+    </button>
+    {%- if config.extra.repository %}
+    <a class="btn" href="{{ config.extra.repository | safe }}">Source</a>
+    {%- endif %}
+    {%- block header_extra %}{% endblock header_extra %}
+  </div>
+</header>
+
+<div class="layout{% block layout_class %}{% endblock layout_class %}">
+  {{ nav::sidebar(current_url=current_url | default(value="")) }}
+
+  <main id="content" tabindex="-1">
+    {%- block content %}{% endblock content %}
+  </main>
+
+  {%- block toc %}{% endblock toc %}
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>{{ config.extra.product | default(value=config.title) }}{% if config.extra.licence %} · {{ config.extra.licence }}{% endif %}{% if config.extra.owner %} · © {{ config.extra.owner }}{% endif %}</span>
+    <span>
+      {%- if config.extra.footer_links %}{% for l in config.extra.footer_links %}<a href="{{ l.url | safe }}">{{ l.title }}</a>{% if not loop.last or build and build.site_root %} · {% endif %}{% endfor %}{% endif -%}
+      {%- if build and build.site_root %}<a href="{{ build.site_root | safe }}versions/">All versions</a>{% endif -%}
+    </span>
+  </div>
+  {%- block footer_extra %}{% endblock footer_extra %}
+</footer>
+
+<script src="{{ get_url(path='theme.js') | safe }}" defer></script>
+<script src="{{ get_url(path='search.js') | safe }}" defer></script>
+</body>
+</html>

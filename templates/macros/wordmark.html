@@ -1,0 +1,15 @@
+{# The name, its pronunciation and the product label, in one link to the home page. #}
+{% macro wordmark(config) %}
+<a class="wordmark" href="{{ get_url(path='@/_index.md') | safe }}">
+  {%- if config.extra.logo %}
+  <img class="wordmark-logo" src="{{ get_url(path=config.extra.logo) | safe }}" alt="" width="24" height="24">
+  {%- endif %}
+  <span class="wordmark-name">{{ config.title }}</span>
+  {%- if config.extra.pronunciation %}
+  <span class="wordmark-ipa" role="img" aria-label="{{ config.extra.pronunciation_label }}">{{ config.extra.pronunciation }}</span>
+  {%- endif %}
+  {%- if config.extra.product_label %}
+  <span class="product">{{ config.extra.product_label }}</span>
+  {%- endif %}
+</a>
+{% endmacro wordmark %}

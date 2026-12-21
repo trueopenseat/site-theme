@@ -1,0 +1,11 @@
+{# The headings of a page as a list of links; two levels. #}
+{% macro list(toc) %}
+<ul>
+  {%- for h in toc %}
+  <li><a href="#{{ h.id }}">{{ h.title | safe }}</a></li>
+  {%- for c in h.children %}
+  <li class="sub"><a href="#{{ c.id }}">{{ c.title | safe }}</a></li>
+  {%- endfor %}
+  {%- endfor %}
+</ul>
+{% endmacro list %}

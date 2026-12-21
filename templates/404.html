@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock title %}
+{% block layout_class %} no-toc{% endblock layout_class %}
+{% block content %}
+{%- set build = load_data(path="data/build.toml", required=false) %}
+<article>
+  <h1>Page not found</h1>
+  <p>This page does not exist in this version{% if build and build.version %} ({{ build.version }}){% endif %}.</p>
+  <p><a href="{{ get_url(path='@/_index.md') | safe }}">Go to the home page of this version</a>.</p>
+</article>
+{% endblock content %}

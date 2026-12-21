@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "macros/nav.html" as nav %}
+{% block title %}{{ section.title }}{% endblock title %}
+{% block layout_class %} no-toc{% endblock layout_class %}
+{% block content %}
+{%- set build = load_data(path="data/build.toml", required=false) %}
+{{ nav::breadcrumbs(ancestors=section.ancestors, title=section.title, version=build.version | default(value="")) }}
+<article data-pagefind-body>
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+  {%- if section.pages %}
+  <ul class="plain">
+    {%- for p in section.pages %}
+    <li><a href="{{ p.permalink | safe }}">{{ p.title }}</a>{% if p.description %}: {{ p.description }}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</article>
+{% endblock content %}

@@ -1,11 +1,9 @@
 name = "site-theme"
 description = "A documentation theme for the True Open Seat products: light and dark, no third-party requests, search over Pagefind."
 license = "Apache-2.0"
-homepage = "https://github.com/trueopenseat/site-theme"
 min_version = "0.22.0"
 
 [extra]
 
 [author]
 name = "trueseat"
-homepage = "https://github.com/trueseat"

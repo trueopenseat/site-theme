@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "macros/nav.html" as nav %}
+{% import "macros/toc.html" as tocm %}
+{% block title %}{{ page.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description | default(value="")) }}{% endblock description %}
+{% block content %}
+{%- set build = load_data(path="data/build.toml", required=false) %}
+{{ nav::breadcrumbs(ancestors=page.ancestors, title=page.title, version=build.version | default(value="")) }}
+<article data-pagefind-body>
+  <h1>{{ page.title }}</h1>
+
+  {%- if page.extra.generated %}
+  <p class="generated-note">{{ page.extra.generated }}</p>
+  {%- endif %}
+
+  {%- if page.toc %}
+  <details class="toc-inline">
+    <summary>On this page</summary>
+    {{ tocm::list(toc=page.toc) }}
+  </details>
+  {%- endif %}
+
+  {{ page.content | safe }}
+
+  <div class="page-meta">
+    <span>
+      {%- if page.extra.source %}From <code>{{ page.extra.source }}</code>{% if page.extra.source_url %} (<a href="{{ page.extra.source_url | safe }}">source</a>){% endif %}{% endif -%}
+      {%- if page.extra.edit_url and not page.extra.generated %} · <a href="{{ page.extra.edit_url | safe }}">Edit this page</a>{% endif -%}
+    </span>
+    <span>
+      {%- if build %}Version {{ build.version }}{% if build.commit %} · built from commit {{ build.commit }}{% endif %}{% endif -%}
+    </span>
+  </div>
+  {{ nav::pager(current_url=page.permalink) }}
+</article>
+{% endblock content %}
+{% block toc %}
+{%- if page.toc %}
+<nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  {{ tocm::list(toc=page.toc) }}
+</nav>
+{%- endif %}
+{% endblock toc %}
