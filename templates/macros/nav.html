@@ -4,8 +4,8 @@
 <nav class="sidebar" id="sidebar" aria-label="Documentation">
   {%- for sp in root.subsections %}
   {%- set s = get_section(path=sp) %}
-  <p class="nav-title"><a href="{{ s.permalink | safe }}"{% if s.permalink == current_url %} aria-current="page"{% endif %}>{{ s.extra.nav_title | default(value=s.title) }}</a></p>
-  <ul>
+  <p class="nav-title" id="nav-title-{{ loop.index }}"><a href="{{ s.permalink | safe }}"{% if s.permalink == current_url %} aria-current="page"{% endif %}>{{ s.extra.nav_title | default(value=s.title) }}</a></p>
+  <ul aria-labelledby="nav-title-{{ loop.index }}">
     {%- for p in s.pages %}
     <li><a href="{{ p.permalink | safe }}"{% if p.permalink == current_url %} aria-current="page"{% endif %}>{{ p.extra.nav_title | default(value=p.title) }}{% if p.extra.generated %} <span class="gen">generated</span>{% endif %}</a></li>
     {%- endfor %}

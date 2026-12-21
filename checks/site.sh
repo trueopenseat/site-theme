@@ -33,6 +33,8 @@ exists start/install/index.html
 exists tokens.css
 exists theme.css
 exists theme-init.js
+exists old-install/index.html
+contains old-install/index.html 'Content-Security-Policy'
 
 contains start/install/index.html "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
 contains start/install/index.html 'class="wordmark-ipa" role="img" aria-label="pronounced open seat"'
@@ -57,6 +59,10 @@ if grep -rlE '<script>|<script [^>]*>[^<]' "$site" --include='*.html'; then
 fi
 if grep -rlE ' style="|<style' "$site" --include='*.html'; then
   fail "an inline style"
+fi
+# No inline event handler: the policy blocks it.
+if grep -rnE '\son[a-z]+="' "$site" --include='*.html'; then
+  fail "an inline event handler"
 fi
 
 # Nothing from another origin: src, srcset, link href, url() and @import.

@@ -27,13 +27,14 @@
   {%- if build and build.site_root %}
   <div class="version-switch">
     <label class="visually-hidden" for="version">Version</label>
-    <select class="version" id="version" data-site-root="{{ build.site_root }}" data-current="{{ build.version }}">
+    <select class="version" id="version" data-site-root="{{ build.site_root | trim_end_matches(pat="/") }}/" data-current="{{ build.version }}">
       <option selected>{{ build.version }}</option>
     </select>
+    <button class="btn version-go" type="button">Go</button>
   </div>
   {%- endif %}
   <div class="search" role="search">
-    <form action="#" onsubmit="return false">
+    <form action="#">
       <label class="visually-hidden" for="q">Search the documentation</label>
       <input id="q" type="search" placeholder="Search the docs" autocomplete="off" aria-controls="search-results" data-pagefind="{{ get_url(path='pagefind/pagefind.js') }}">
       <kbd aria-hidden="true">/</kbd>
@@ -82,7 +83,7 @@
     <span>{{ config.extra.product | default(value=config.title) }}{% if config.extra.licence %} · {{ config.extra.licence }}{% endif %}{% if config.extra.owner %} · © {{ config.extra.owner }}{% endif %}</span>
     <span>
       {%- if config.extra.footer_links %}{% for l in config.extra.footer_links %}<a href="{{ l.url | safe }}">{{ l.title }}</a>{% if not loop.last or build and build.site_root %} · {% endif %}{% endfor %}{% endif -%}
-      {%- if build and build.site_root %}<a href="{{ build.site_root | safe }}versions/">All versions</a>{% endif -%}
+      {%- if build and build.site_root %}<a href="{{ build.site_root | trim_end_matches(pat="/") | safe }}/versions/">All versions</a>{% endif -%}
       {%- if config.extra.repository %}<span class="footer-source"> · <a href="{{ config.extra.repository | safe }}">Source</a></span>{% endif -%}
     </span>
   </div>

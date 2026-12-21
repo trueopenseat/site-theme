@@ -177,8 +177,32 @@ check("the switcher keeps the path", async () => {
   const { page, context } = await visit(INSTALL);
   await page.waitForFunction(() => document.querySelectorAll("#version option").length === 3);
   await page.selectOption("#version", { label: "0.1" });
+  await page.waitForTimeout(300);
+  eq(page.url(), INSTALL, "the choice alone must not navigate");
+  await page.locator(".version-go").click();
   await page.waitForURL(`${CHECK_ROOT}0.1/start/install/`).catch(() => {});
   eq(page.url(), `${CHECK_ROOT}0.1/start/install/`, "location");
+  await context.close();
+});
+
+check("ArrowDown on the version select does not navigate", async () => {
+  const { page, context } = await visit(INSTALL);
+  await page.waitForFunction(() => document.querySelectorAll("#version option").length === 3);
+  await page.locator("#version").focus();
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(400);
+  eq(page.url(), INSTALL, "location after ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(`${CHECK_ROOT}0.2/start/install/`);
+  await context.close();
+});
+
+check("Enter in the search field keeps the query", async () => {
+  const { page, context } = await visit(INSTALL);
+  await page.locator("#q").fill("zzzzqqq");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  eq(page.url(), INSTALL, "location"); eq(await page.locator("#q").inputValue(), "zzzzqqq", "query");
   await context.close();
 });
 

@@ -9,6 +9,41 @@ True Open Seat products. Apache-2.0, by `trueseat`.
   and code blocks with a copy button.
 - Every page reads without scripts.
 
+## What a product supplies
+
+In the product's `config.toml` (`theme = "site-theme"`), under `[extra]`:
+
+| Key | What it is |
+| --- | --- |
+| `product` | Full name of the product, used in the footer and as the landing page's heading. |
+| `product_label` | Short label after the name in the header and the page titles, such as "Hub docs". |
+| `pronunciation` | How the name is said, in IPA, shown after the name. Optional. |
+| `pronunciation_label` | The same in words, for screen readers (`aria-label`). Needed with `pronunciation`. |
+| `logo` | Path of an SVG in the product's `static/`, shown before the name. Optional. |
+| `repository` | Address of the source; gives the "Source" button and footer link. |
+| `licence` | Licence name, shown in the footer. |
+| `owner` | Copyright holder, shown in the footer. |
+| `footer_links` | List of `{ title, url }` shown in the footer. |
+| `accent_light`, `accent_dark` | Product accent colours, written as `accent.css` by `contrast.mjs --write-accent`. Each must pass the contrast check. |
+| `products` | List of `{ name, url }`. With two or more, the header gets a "Products" menu. |
+| `entry_points` | List of `{ title, path, text }`: the cards of the landing page; `path` is like `@/start/install.md`. |
+
+**Page front matter:** `title`, `weight`, `aliases`, `description`; under `[extra]`: `nav_title` (sidebar label),
+`source` (repository path), `source_url`, `edit_url` (absent: no edit link), `generated` (a sentence; the page gets
+a "generated" label and no edit link).
+
+**Section front matter:** `title`, `weight`, `sort_by = "weight"`, `insert_anchor_links = "right"`;
+`[extra] nav_title`. The root section may have `[extra] newest`, a list of `{ title, path }` for the landing page.
+
+**`data/build.toml`** (optional): `version` (`dev` or a release), `commit`, `date`, `site_root` (the address that
+holds `versions.json` and the versions; enables the version switcher and the "All versions" link).
+
+**Shortcodes:** `callout(kind, title?)` with a body (`kind` is `note`, `tip`, `warning` or `danger`);
+`tabs(labels)` with a body whose panels are separated by a line `<!-- next tab -->`, labels separated by `|`;
+`version_note()`.
+
+**Blocks a product may override, and nothing else:** `head_extra`, `header_extra`, `home_hero`, `footer_extra`.
+
 ## Checks
 
 The checks need Node 22. The browser checks need Playwright 1.63 and its Chromium.

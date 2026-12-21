@@ -85,6 +85,8 @@
     list.hidden = false;
   }
 
+  input.form.addEventListener("submit", function (e) { e.preventDefault(); });
+
   var seq = 0;
   input.addEventListener("input", function () {
     var q = input.value.trim();

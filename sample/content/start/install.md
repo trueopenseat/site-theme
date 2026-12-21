@@ -1,6 +1,7 @@
 +++
 title = "Installing True Open Seat Hub"
 weight = 1
+aliases = ["/old-install/"]
 description = "Build the Hub from source and run it with the testing backend."
 
 [extra]

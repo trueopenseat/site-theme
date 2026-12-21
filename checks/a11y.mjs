@@ -82,7 +82,7 @@ function inPage({ scripts, width }) {
     // Review Focus 5: every page reads without scripts.
     const sidebar = document.getElementById("sidebar");
     if (!sidebar || !visible(sidebar)) bad("scripts-off", "the sidebar is not shown");
-    for (const sel of [".menu-toggle", "#theme-toggle", ".search", "#q", ".copy", "#version", ".tablist"]) {
+    for (const sel of [".menu-toggle", "#theme-toggle", ".search", "#q", ".copy", "#version", ".version-go", ".tablist"]) {
       document.querySelectorAll(sel).forEach((el) => {
         if (visible(el)) bad("scripts-off", `${sel} is shown without scripts`);
       });
@@ -142,11 +142,19 @@ for (const pagePath of pages) {
         page.on("response", (r) => {
           if (r.url().startsWith(root)) pending.push(r.body().then((b) => { size += gzipSync(b).length; }).catch(() => {}));
         });
+        const cspProblems = [];
+        page.on("console", (m) => { if (/Content Security Policy|Refused to/i.test(m.text())) cspProblems.push(m.text()); });
+        await page.addInitScript(() => {
+          window.__csp = [];
+          document.addEventListener("securitypolicyviolation", (e) => window.__csp.push(e.violatedDirective + " " + e.blockedURI));
+        });
         try {
           await page.goto(`${root}${pagePath}`, { waitUntil: "load" });
           if (scripts) await page.waitForTimeout(150);
           await Promise.all(pending);
           for (const [check, detail] of await page.evaluate(inPage, { scripts, width })) fail(check, detail);
+          if (scripts) cspProblems.push(...(await page.evaluate(() => window.__csp || [])));
+          if (cspProblems.length) fail("csp", `policy violation: ${cspProblems.join("; ")}`);
           for (const p of await focusRing(page)) fail("focus", p);
           if (outside.length) fail("outside", `requests outside the root: ${outside.join(", ")}`);
           if (failed.length) fail("missing", `requests with no file: ${failed.join(", ")}`);

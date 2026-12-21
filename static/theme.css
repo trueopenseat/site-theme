@@ -27,7 +27,7 @@ img { max-width: 100%; height: auto; }
 .wordmark .product { font-size: 0.9rem; font-weight: 600; color: var(--os-muted); border-left: 1px solid var(--os-line-strong); padding-left: 0.6rem; }
 .wordmark:hover .wordmark-name { text-decoration: underline; text-decoration-thickness: 2px; }
 .version-switch { display: none; }
-.js .version-switch { display: block; }
+.js .version-switch { display: flex; gap: 0.35rem; align-items: center; }
 .version {
   font: inherit; font-size: 0.85rem; color: var(--os-fg); background: var(--os-bg);
   border: 1px solid var(--os-line-strong); border-radius: 6px; padding: 0.15rem 0.4rem;
@@ -49,7 +49,7 @@ img { max-width: 100%; height: auto; }
 }
 .layout.no-toc { grid-template-columns: 16rem minmax(0, 1fr); }
 .sidebar { position: sticky; top: 3.6rem; align-self: start; max-height: calc(100vh - 3.6rem); overflow-y: auto; padding: 1.25rem 0 2rem; }
-.nav-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin: 1.1rem 0 0.35rem; }
+.nav-title { font-family: var(--os-serif); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 1.1rem 0 0.35rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--os-line); }
 .nav-title:first-child { margin-top: 0; }
 .nav-title a { color: var(--os-muted); text-decoration: none; }
 .nav-title a:hover { text-decoration: underline; }

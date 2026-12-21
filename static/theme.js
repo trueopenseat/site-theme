@@ -190,6 +190,7 @@
   var note = document.querySelector(".version-note[data-version]");
   var siteRoot = (select && select.getAttribute("data-site-root")) || (note && note.getAttribute("data-site-root"));
   if (siteRoot) {
+    siteRoot = siteRoot.replace(/\/+$/, "") + "/";
     var versions = fetch(siteRoot + "versions.json").then(function (r) {
       if (!r.ok) throw new Error("no versions.json");
       return r.json();
@@ -217,14 +218,18 @@
       }).catch(function () {
         select.parentNode.hidden = true;
       });
-      select.addEventListener("change", function () {
+      // Navigate only on an explicit action: the Go button or Enter, never on a change of the choice.
+      var go = function () {
         var opt = select.options[select.selectedIndex];
         if (!opt) return;
         if (opt.getAttribute("data-external")) { location.href = opt.value; return; }
         var here = siteRoot + currentId + "/";
         var rest = location.href.indexOf(here) === 0 ? location.href.slice(here.length) : "";
         location.href = opt.value + rest;
-      });
+      };
+      var goButton = document.querySelector(".version-go");
+      if (goButton) goButton.addEventListener("click", go);
+      select.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
     }
     if (note) {
       versions.then(function (data) {

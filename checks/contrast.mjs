@@ -91,7 +91,7 @@ function checkPairs(tokens, pairs) {
       }
       const r = ratio(fg, bg);
       out.push(r.toFixed(2));
-      if (Number(r.toFixed(2)) < p.min) failures.push(`${p.text}/${p.background} ${scheme}: ${r.toFixed(2)} is under ${p.min}`);
+      if (r < p.min) failures.push(`${p.text}/${p.background} ${scheme}: ${r.toFixed(2)} is under ${p.min}`);
     }
     lines.push(`${`${p.text}/${p.background}`.padEnd(28)} ${out[0].padStart(6)} ${out[1].padStart(6)}`);
   }
