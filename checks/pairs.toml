@@ -1,0 +1,156 @@
+# Text pairs need 4.5:1; the non-text rows (focus ring, control borders) need 3:1.
+
+[[pair]]
+text = "fg"
+background = "bg"
+min = 4.5
+
+[[pair]]
+text = "fg"
+background = "surface"
+min = 4.5
+
+[[pair]]
+text = "fg"
+background = "code-bg"
+min = 4.5
+
+[[pair]]
+text = "fg"
+background = "note-bg"
+min = 4.5
+
+[[pair]]
+text = "fg"
+background = "warn-bg"
+min = 4.5
+
+[[pair]]
+text = "muted"
+background = "bg"
+min = 4.5
+
+[[pair]]
+text = "muted"
+background = "surface"
+min = 4.5
+
+[[pair]]
+text = "muted"
+background = "code-bg"
+min = 4.5
+
+[[pair]]
+text = "muted"
+background = "note-bg"
+min = 4.5
+
+[[pair]]
+text = "muted"
+background = "warn-bg"
+min = 4.5
+
+[[pair]]
+text = "accent"
+background = "bg"
+min = 4.5
+
+[[pair]]
+text = "accent"
+background = "surface"
+min = 4.5
+
+[[pair]]
+text = "accent"
+background = "code-bg"
+min = 4.5
+
+[[pair]]
+text = "accent"
+background = "note-bg"
+min = 4.5
+
+[[pair]]
+text = "accent"
+background = "warn-bg"
+min = 4.5
+
+[[pair]]
+text = "bad"
+background = "bg"
+min = 4.5
+
+[[pair]]
+text = "bad"
+background = "surface"
+min = 4.5
+
+[[pair]]
+text = "bad"
+background = "warn-bg"
+min = 4.5
+
+[[pair]]
+text = "syn-keyword"
+background = "code-bg"
+min = 4.5
+
+[[pair]]
+text = "syn-string"
+background = "code-bg"
+min = 4.5
+
+[[pair]]
+text = "syn-comment"
+background = "code-bg"
+min = 4.5
+
+[[pair]]
+text = "syn-constant"
+background = "code-bg"
+min = 4.5
+
+[[pair]]
+text = "syn-function"
+background = "code-bg"
+min = 4.5
+
+[[pair]]
+text = "on-accent"
+background = "accent"
+min = 4.5
+
+[[pair]]
+text = "spec-fg"
+background = "spec-bg"
+min = 4.5
+
+[[pair]]
+text = "dev-fg"
+background = "dev-bg"
+min = 4.5
+
+[[pair]]
+text = "released-fg"
+background = "released-bg"
+min = 4.5
+
+[[pair]]
+text = "focus"
+background = "bg"
+min = 3.0
+
+[[pair]]
+text = "focus"
+background = "surface"
+min = 3.0
+
+[[pair]]
+text = "line-strong"
+background = "bg"
+min = 3.0
+
+[[pair]]
+text = "line-strong"
+background = "surface"
+min = 3.0

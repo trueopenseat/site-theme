@@ -1,0 +1,50 @@
+// OpenSeat site styles. No external fonts or assets.
+
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1c1b19;
+  --muted: #5f5b53;
+  --line: #e3dfd6;
+  --accent: #0b6e4f;
+  --accent-text: #ffffff;
+  --spec-bg: #ece8f7;
+  --spec-fg: #47318a;
+  --dev-bg: #fdefd2;
+  --dev-fg: #7a4b00;
+  --released-bg: #d9f2e6;
+  --released-fg: #0b5c42;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131412;
+    --surface: #1c1e1b;
+    --text: #ecebe6;
+    --muted: #a5a39b;
+    --line: #2f322d;
+    --accent: #5fd0a5;
+    --accent-text: #0c1a14;
+    --spec-bg: #2c2547;
+    --spec-fg: #cbbcff;
+    --dev-bg: #3d2e0d;
+    --dev-fg: #ffd487;
+    --released-bg: #123527;
+    --released-fg: #8be3bd;
+  }
+}
+
+
+.wordmark-ipa,
+.hero-ipa {
+  font-family: "Charis SIL", "Doulos SIL", "Gentium Plus", "Lucida Sans Unicode", "DejaVu Sans", var(--sans);
+  color: var(--muted);
+}
+
+.wordmark-ipa {
+  font-size: 0.95rem;
+}
