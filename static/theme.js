@@ -185,4 +185,61 @@
     tabs.classList.add("enhanced");
     select(0, false);
   });
+  // ---- Versions: the switcher and the note on a release page -------------
+  var select = document.getElementById("version");
+  var note = document.querySelector(".version-note[data-version]");
+  var siteRoot = (select && select.getAttribute("data-site-root")) || (note && note.getAttribute("data-site-root"));
+  if (siteRoot) {
+    var versions = fetch(siteRoot + "versions.json").then(function (r) {
+      if (!r.ok) throw new Error("no versions.json");
+      return r.json();
+    });
+    if (select) {
+      var currentId = select.getAttribute("data-current");
+      versions.then(function (data) {
+        while (select.firstChild) select.removeChild(select.firstChild);
+        (data.versions || []).forEach(function (v) {
+          var o = document.createElement("option");
+          o.value = siteRoot + v.id + "/";
+          o.textContent = v.title || v.id;
+          o.setAttribute("data-id", v.id);
+          if (v.id === currentId) o.selected = true;
+          select.appendChild(o);
+        });
+        (data.older || []).forEach(function (v) {
+          var o = document.createElement("option");
+          o.value = v.url;
+          o.textContent = v.id;
+          o.setAttribute("data-id", v.id);
+          o.setAttribute("data-external", "true");
+          select.appendChild(o);
+        });
+      }).catch(function () {
+        select.parentNode.hidden = true;
+      });
+      select.addEventListener("change", function () {
+        var opt = select.options[select.selectedIndex];
+        if (!opt) return;
+        if (opt.getAttribute("data-external")) { location.href = opt.value; return; }
+        var here = siteRoot + currentId + "/";
+        var rest = location.href.indexOf(here) === 0 ? location.href.slice(here.length) : "";
+        location.href = opt.value + rest;
+      });
+    }
+    if (note) {
+      versions.then(function (data) {
+        if (data.newest && data.newest !== note.getAttribute("data-version")) {
+          note.appendChild(document.createTextNode(" The newest is " + data.newest + "."));
+        }
+      }).catch(function () {});
+    }
+  }
+
+  // ---- Products menu: Escape closes it -------------------------------------
+  var products = document.querySelector(".products");
+  if (products) {
+    products.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && products.open) { products.open = false; products.querySelector("summary").focus(); }
+    });
+  }
 })();

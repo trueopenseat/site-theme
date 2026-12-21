@@ -1,3 +1,4 @@
 version = "dev"
 commit = "6abb831"
 date = "2026-12-21"
+site_root = "https://docs.example.test/"

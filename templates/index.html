@@ -4,8 +4,32 @@
 {% block content %}
 <article data-pagefind-body>
   {%- block home_hero %}
-  <h1>{{ section.title }}</h1>
+  <p class="hero-wordmark">
+    <span class="hero-name">{{ config.title }}</span>
+    {%- if config.extra.pronunciation %} <span class="hero-ipa" role="img" aria-label="{{ config.extra.pronunciation_label }}">{{ config.extra.pronunciation }}</span>{% endif %}
+  </p>
+  <h1>{{ config.extra.product | default(value=section.title) }}</h1>
   <div class="lead">{{ section.content | safe }}</div>
   {%- endblock home_hero %}
+
+  {%- if config.extra.entry_points %}
+  <ul class="cards">
+    {%- for e in config.extra.entry_points %}
+    <li class="card">
+      <h2 class="card-title"><a href="{{ get_url(path=e.path) | safe }}">{{ e.title }}</a></h2>
+      <p>{{ e.text }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  {%- if section.extra.newest %}
+  <h2 id="newest-changes">Newest changes</h2>
+  <ul class="plain">
+    {%- for n in section.extra.newest %}
+    <li><a href="{{ get_url(path=n.path) | safe }}">{{ n.title }}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
 </article>
 {% endblock content %}

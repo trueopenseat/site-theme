@@ -3,6 +3,9 @@
 //   NODE_PATH="$(npm root -g)" node checks/behaviour.mjs [--dir <built site>]
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { CHECK_ROOT, open } from "./serve.mjs";
 
@@ -139,6 +142,75 @@ check("a callout says its kind in words", async () => {
   eq(seen.get("note"), "Note", "note word"); eq(seen.get("tip"), "Tip", "tip word");
   eq(seen.get("warning"), "Warning", "warning word"); eq(seen.get("danger"), "Do not do this", "danger title");
   await context.close(); await install.context.close();
+});
+
+check("search finds the install page from a command", async () => {
+  const { page, context } = await visit(`${CHECK_ROOT}dev/`);
+  await page.locator("#q").fill("init-admin");
+  await page.waitForSelector("#search-results a");
+  const first = await page.locator("#search-results a").first().getAttribute("href");
+  expect(first.endsWith("/start/install/"), `the first result is ${first}`);
+  expect(/^\d+ results?$/.test((await page.locator("#search-status").textContent()).trim()), "the live region has no count");
+  await page.keyboard.press("ArrowDown");
+  expect(await page.evaluate(() => document.activeElement.closest("#search-results") !== null), "ArrowDown did not reach the results");
+  await page.keyboard.press("Escape");
+  eq(await page.locator("#q").inputValue(), "", "field after Escape");
+  expect(!(await page.locator("#search-results").isVisible()), "the list is still shown after Escape");
+  await context.close();
+});
+
+check("search works at 320 px with the keyboard alone", async () => {
+  const { page, context } = await visit(`${CHECK_ROOT}dev/start/long/`, { width: 320 });
+  await page.keyboard.press("/");
+  expect(await page.evaluate(() => document.activeElement.id === "q"), "/ did not focus the field");
+  await page.keyboard.type("backend");
+  await page.waitForSelector("#search-results a");
+  await page.keyboard.press("ArrowDown");
+  const before = page.url();
+  await Promise.all([page.waitForURL((u) => u.href !== before), page.keyboard.press("Enter")]);
+  await page.waitForLoadState("load");
+  expect(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), "the page scrolls sideways");
+  await context.close();
+});
+
+check("the switcher keeps the path", async () => {
+  const { page, context } = await visit(INSTALL);
+  await page.waitForFunction(() => document.querySelectorAll("#version option").length === 3);
+  await page.selectOption("#version", { label: "0.1" });
+  await page.waitForURL(`${CHECK_ROOT}0.1/start/install/`).catch(() => {});
+  eq(page.url(), `${CHECK_ROOT}0.1/start/install/`, "location");
+  await context.close();
+});
+
+check("a release page names the newest version", async () => {
+  const tmp = mkdtempSync(join(tmpdir(), "release-"));
+  mkdirSync(join(tmp, "sample"));
+  for (const d of ["config.toml", "content", "static"]) if (existsSync(join(here, "../sample", d))) cpSync(join(here, "../sample", d), join(tmp, "sample", d), { recursive: true });
+  mkdirSync(join(tmp, "sample/data")); mkdirSync(join(tmp, "sample/themes"));
+  symlinkSync(join(here, ".."), join(tmp, "sample/themes/site-theme"));
+  writeFileSync(join(tmp, "sample/data/build.toml"), `version = "0.1"\ncommit = "abcdef0"\nsite_root = "${CHECK_ROOT}"\n`);
+  execFileSync(process.env.ZOLA || "zola", ["--root", join(tmp, "sample"), "build", "--base-url", `${CHECK_ROOT}0.1/`, "-o", join(tmp, "public")], { stdio: "pipe" });
+  const { page, context } = await visit(`${CHECK_ROOT}0.1/start/systems/`, { dir: join(tmp, "public"), mount: "0.1/" });
+  await page.waitForFunction(() => document.querySelector(".version-note").textContent.includes("The newest is 0.2."));
+  eq((await page.locator(".version-note").textContent()).trim(), "This is version 0.1. The newest is 0.2.", "note");
+  await context.close();
+  rmSync(tmp, { recursive: true, force: true });
+});
+
+check("the products menu lists the other products", async () => {
+  const { page, context } = await visit(INSTALL);
+  await page.locator(".products summary").click();
+  const names = await page.locator(".products a").allTextContents();
+  eq(names.join("|"), "OpenSeat Hub|OpenSeat Registry", "products");
+  await context.close();
+});
+
+check("the landing page shows entry points and the newest changes", async () => {
+  const { page, context } = await visit(`${CHECK_ROOT}dev/`);
+  eq(await page.locator(".card").count(), 3, "cards");
+  eq(await page.locator("h1").textContent(), "True Open Seat Hub", "h1");
+  expect(((await page.locator("#newest-changes").count()) === 1), "no Newest changes");
+  await context.close();
 });
 
 try {

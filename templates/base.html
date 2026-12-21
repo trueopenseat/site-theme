@@ -32,7 +32,15 @@
     </select>
   </div>
   {%- endif %}
-  {%- block search %}{% endblock search %}
+  <div class="search" role="search">
+    <form action="#" onsubmit="return false">
+      <label class="visually-hidden" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search the docs" autocomplete="off" aria-controls="search-results" data-pagefind="{{ get_url(path='pagefind/pagefind.js') }}">
+      <kbd aria-hidden="true">/</kbd>
+      <p id="search-status" class="visually-hidden" aria-live="polite"></p>
+      <ul id="search-results" class="search-results" hidden></ul>
+    </form>
+  </div>
   <div class="header-tools">
     <button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -43,7 +51,17 @@
       <span class="label-text">Theme:</span> <span id="theme-name" aria-live="polite">auto</span>
     </button>
     {%- if config.extra.repository %}
-    <a class="btn" href="{{ config.extra.repository | safe }}">Source</a>
+    <a class="btn source" href="{{ config.extra.repository | safe }}">Source</a>
+    {%- endif %}
+    {%- if config.extra.products and config.extra.products | length >= 2 %}
+    <details class="products">
+      <summary class="btn">Products</summary>
+      <ul>
+        {%- for p in config.extra.products %}
+        <li><a href="{{ p.url | safe }}">{{ p.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </details>
     {%- endif %}
     {%- block header_extra %}{% endblock header_extra %}
   </div>
@@ -65,11 +83,13 @@
     <span>
       {%- if config.extra.footer_links %}{% for l in config.extra.footer_links %}<a href="{{ l.url | safe }}">{{ l.title }}</a>{% if not loop.last or build and build.site_root %} · {% endif %}{% endfor %}{% endif -%}
       {%- if build and build.site_root %}<a href="{{ build.site_root | safe }}versions/">All versions</a>{% endif -%}
+      {%- if config.extra.repository %}<span class="footer-source"> · <a href="{{ config.extra.repository | safe }}">Source</a></span>{% endif -%}
     </span>
   </div>
   {%- block footer_extra %}{% endblock footer_extra %}
 </footer>
 
 <script src="{{ get_url(path='theme.js') | safe }}" defer></script>
+<script src="{{ get_url(path='search.js') | safe }}" defer></script>
 </body>
 </html>

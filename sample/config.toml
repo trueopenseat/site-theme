@@ -29,3 +29,12 @@ footer_links = [
   { title = "Changelog", url = "https://docs.example.test/dev/reference/hub-toml/" },
   { title = "Security", url = "https://docs.example.test/dev/reference/hub-toml/" },
 ]
+products = [
+  { name = "OpenSeat Hub", url = "https://docs.example.test/hub/" },
+  { name = "OpenSeat Registry", url = "https://docs.example.test/registry/" },
+]
+entry_points = [
+  { title = "Install", path = "@/start/install.md", text = "Build the Hub and run it with the testing backend." },
+  { title = "Systems", path = "@/start/systems.md", text = "Packages for Ubuntu and Rocky Linux." },
+  { title = "hub.toml", path = "@/reference/hub-toml.md", text = "Every key of the configuration file." },
+]
