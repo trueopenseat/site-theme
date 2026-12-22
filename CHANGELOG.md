@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Tokens for an application's layout: the page and card colours (`--os-app-*`), the dark sidebar (`--os-side-*`), a dark log that is the same in both schemes (`--os-log-*`), eight pairs for tiles (`--os-tile-0-*` to `--os-tile-7-*`) and a shadow (`--os-shadow`). Each text pair has a contrast row of at least 4.5, and the border of a field (`--os-app-edge`) one of 3. The other tokens keep their values.
+
 ## 0.2.0
 
 - Four state colours for status chips, each a text and a background colour with its own contrast check, light and dark: `--os-state-ok-fg`, `--os-state-ok-bg`, `--os-state-busy-fg`, `--os-state-busy-bg`, `--os-state-bad-fg`, `--os-state-bad-bg`, `--os-state-off-fg` and `--os-state-off-bg`. The other tokens keep their values.

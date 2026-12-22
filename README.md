@@ -51,6 +51,14 @@ Status chips take four pairs of colours, each a text and a background colour: `-
 for a thing that is changing or waiting, `bad` for a failure, and `off` for every other state. Each pair
 passes 4.5:1, light and dark. Show the state's word with the colour, never the colour alone.
 
+## Application tokens
+
+An application's layout (the OpenSeat dashboard) takes its own tokens, in the same three blocks: page,
+card, sunk and tint colours, ink, muted ink and lines (`--os-app-*`; `--os-app-edge` is the border of a
+field, at 3:1); a dark sidebar (`--os-side-*`); a log that is dark in both schemes (`--os-log-*`); eight
+pairs for tiles (`--os-tile-0-bg` and `-fg` to `--os-tile-7-*`) and a shadow (`--os-shadow`). Text pairs
+pass 4.5:1.
+
 ## Checks
 
 The checks need Node 22. The browser checks need Playwright 1.63 and its Chromium.

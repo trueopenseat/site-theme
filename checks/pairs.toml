@@ -174,3 +174,143 @@ min = 3.0
 text = "line-strong"
 background = "surface"
 min = 3.0
+
+[[pair]]
+text = "app-ink"
+background = "app-bg"
+min = 4.5
+
+[[pair]]
+text = "app-ink"
+background = "app-card"
+min = 4.5
+
+[[pair]]
+text = "app-ink"
+background = "app-sunk"
+min = 4.5
+
+[[pair]]
+text = "app-mute"
+background = "app-bg"
+min = 4.5
+
+[[pair]]
+text = "app-mute"
+background = "app-card"
+min = 4.5
+
+[[pair]]
+text = "app-mute"
+background = "app-sunk"
+min = 4.5
+
+[[pair]]
+text = "accent"
+background = "app-card"
+min = 4.5
+
+[[pair]]
+text = "accent"
+background = "app-bg"
+min = 4.5
+
+[[pair]]
+text = "accent"
+background = "app-tint"
+min = 4.5
+
+[[pair]]
+text = "on-accent"
+background = "accent"
+min = 4.5
+
+[[pair]]
+text = "side-fg"
+background = "side-bg"
+min = 4.5
+
+[[pair]]
+text = "side-strong"
+background = "side-bg"
+min = 4.5
+
+[[pair]]
+text = "side-mute"
+background = "side-bg"
+min = 4.5
+
+[[pair]]
+text = "log-fg"
+background = "log-bg"
+min = 4.5
+
+[[pair]]
+text = "log-dim"
+background = "log-bg"
+min = 4.5
+
+[[pair]]
+text = "log-err"
+background = "log-bg"
+min = 4.5
+
+[[pair]]
+text = "log-mark-fg"
+background = "log-mark-bg"
+min = 4.5
+
+[[pair]]
+text = "log-fg"
+background = "log-bg"
+min = 4.5
+
+[[pair]]
+text = "tile-0-fg"
+background = "tile-0-bg"
+min = 4.5
+
+[[pair]]
+text = "tile-1-fg"
+background = "tile-1-bg"
+min = 4.5
+
+[[pair]]
+text = "tile-2-fg"
+background = "tile-2-bg"
+min = 4.5
+
+[[pair]]
+text = "tile-3-fg"
+background = "tile-3-bg"
+min = 4.5
+
+[[pair]]
+text = "tile-4-fg"
+background = "tile-4-bg"
+min = 4.5
+
+[[pair]]
+text = "tile-5-fg"
+background = "tile-5-bg"
+min = 4.5
+
+[[pair]]
+text = "tile-6-fg"
+background = "tile-6-bg"
+min = 4.5
+
+[[pair]]
+text = "tile-7-fg"
+background = "tile-7-bg"
+min = 4.5
+
+[[pair]]
+text = "app-edge"
+background = "app-card"
+min = 3
+
+[[pair]]
+text = "app-edge"
+background = "app-bg"
+min = 3
