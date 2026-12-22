@@ -136,6 +136,26 @@ background = "released-bg"
 min = 4.5
 
 [[pair]]
+text = "state-ok-fg"
+background = "state-ok-bg"
+min = 4.5
+
+[[pair]]
+text = "state-busy-fg"
+background = "state-busy-bg"
+min = 4.5
+
+[[pair]]
+text = "state-bad-fg"
+background = "state-bad-bg"
+min = 4.5
+
+[[pair]]
+text = "state-off-fg"
+background = "state-off-bg"
+min = 4.5
+
+[[pair]]
 text = "focus"
 background = "bg"
 min = 3.0

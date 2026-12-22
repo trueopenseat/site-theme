@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Four state colours for status chips, each a text and a background colour with its own contrast check, light and dark: `--os-state-ok-fg`, `--os-state-ok-bg`, `--os-state-busy-fg`, `--os-state-busy-bg`, `--os-state-bad-fg`, `--os-state-bad-bg`, `--os-state-off-fg` and `--os-state-off-bg`. The other tokens keep their values.
+
 ## 0.1.1
 
 - Inline code wraps instead of making the page scroll sideways at 320 px.

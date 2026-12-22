@@ -44,6 +44,13 @@ holds `versions.json` and the versions; enables the version switcher and the "Al
 
 **Blocks a product may override, and nothing else:** `head_extra`, `header_extra`, `home_hero`, `footer_extra`.
 
+## State tokens
+
+Status chips take four pairs of colours, each a text and a background colour: `--os-state-ok-fg` and
+`--os-state-ok-bg`, then `busy`, `bad` and `off` in the same way. `ok` is for a thing that works, `busy`
+for a thing that is changing or waiting, `bad` for a failure, and `off` for every other state. Each pair
+passes 4.5:1, light and dark. Show the state's word with the colour, never the colour alone.
+
 ## Checks
 
 The checks need Node 22. The browser checks need Playwright 1.63 and its Chromium.

@@ -20,6 +20,20 @@ test("the ratios are those of the design", () => {
   assert.equal(ratio(t.dark.get("on-accent"), t.dark.get("accent")).toFixed(2), "9.42");
 });
 
+test("the state tokens have the ratios of the design", () => {
+  const t = readTokens(read("static/tokens.css"));
+  const want = {
+    ok: ["6.78", "8.84"],
+    busy: ["6.51", "9.42"],
+    bad: ["5.76", "6.89"],
+    off: ["7.09", "7.02"],
+  };
+  for (const [name, [light, dark]] of Object.entries(want)) {
+    assert.equal(ratio(t.light.get(`state-${name}-fg`), t.light.get(`state-${name}-bg`)).toFixed(2), light, `${name} light`);
+    assert.equal(ratio(t.dark.get(`state-${name}-fg`), t.dark.get(`state-${name}-bg`)).toFixed(2), dark, `${name} dark`);
+  }
+});
+
 test("every pair of the theme passes", () => {
   const r = run();
   assert.equal(r.status, 0, r.stderr);
