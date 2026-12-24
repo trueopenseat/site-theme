@@ -14,7 +14,7 @@
   <script src="{{ get_url(path='theme-init.js') | safe }}"></script>
   <link rel="stylesheet" href="{{ get_url(path='tokens.css') | safe }}">
   <link rel="stylesheet" href="{{ get_url(path='theme.css') | safe }}">
-  {%- if config.extra.accent_light %}
+  {%- if config.extra.accent_light or config.extra.accent_dark %}
   <link rel="stylesheet" href="{{ get_url(path='accent.css') | safe }}">
   {%- endif %}
   {%- block head_extra %}{% endblock head_extra %}

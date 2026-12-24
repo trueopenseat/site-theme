@@ -46,7 +46,7 @@ jobs:
           "$HOME/tools/pagefind" --version
           "$HOME/tools/lychee" --version
 
-      - name: Contrast tests and check
+      - name: Contrast and contract tests, and the contrast check
         run: |
           node --test checks/*.test.mjs
           node checks/contrast.mjs

@@ -9,62 +9,26 @@ True Open Seat products. Apache-2.0, by `trueseat`.
   and code blocks with a copy button.
 - Every page reads without scripts.
 
-## What a product supplies
+## Using it
 
-In the product's `config.toml` (`theme = "site-theme"`), under `[extra]`:
+A product adds the theme as a git submodule at a release tag, `themes/site-theme` in its Zola site, and
+sets `theme = "site-theme"` and its own keys under `[extra]`: its name, label, links, and an optional
+accent.
 
-| Key | What it is |
-| --- | --- |
-| `product` | Full name of the product, used in the footer and as the landing page's heading. |
-| `product_label` | Short label after the name in the header and the page titles, such as "Hub docs". |
-| `pronunciation` | How the name is said, in IPA, shown after the name. Optional. |
-| `pronunciation_label` | The same in words, for screen readers (`aria-label`). Needed with `pronunciation`. |
-| `logo` | Path of an SVG in the product's `static/`, shown before the name. Optional. |
-| `repository` | Address of the source; gives the "Source" button and footer link. |
-| `licence` | Licence name, shown in the footer. |
-| `owner` | Copyright holder, shown in the footer. |
-| `footer_links` | List of `{ title, url }` shown in the footer. A `url` that starts with `http:`, `https:` or `//` is used as written; any other is resolved with `get_url`, so it may be an `@/` path to a content file (`@/project/changelog/_index.md`) or a site-relative path (`/reference/hub-toml/`). |
-| `accent_light`, `accent_dark` | Product accent colours, written as `accent.css` by `contrast.mjs --write-accent`. Each must pass the contrast check. |
-| `products` | List of `{ name, url }`. With two or more, the header gets a "Products" menu. |
-| `entry_points` | List of `{ title, path, text }`: the cards of the landing page; `path` is like `@/start/install.md`. |
+[CONTRACT.md](CONTRACT.md) lists everything a product may rely on: the tokens, the configuration and front
+matter keys, `data/build.toml`, the shortcodes, the blocks a product may override, and what the scripts
+keep and fetch. It also says which change makes a major, a minor or a patch release. `sample/` is a
+complete example.
 
-**Page front matter:** `title`, `weight`, `aliases`, `description`; under `[extra]`: `nav_title` (sidebar label),
-`source` (repository path), `source_url`, `edit_url` (absent: no edit link), `generated` (a sentence; the page gets
-a "generated" label and no edit link).
-
-**Section front matter:** `title`, `weight`, `sort_by = "weight"`, `insert_anchor_links = "right"`;
-`[extra] nav_title`. The root section may have `[extra] newest`, a list of `{ title, path }` for the landing page.
-
-**`data/build.toml`** (optional): `version` (`dev` or a release), `commit`, `date`, `site_root` (the address that
-holds `versions.json` and the versions; enables the version switcher and the "All versions" link).
-
-**Shortcodes:** `callout(kind, title?)` with a body (`kind` is `note`, `tip`, `warning` or `danger`);
-`tabs(labels)` with a body whose panels are separated by a line `<!-- next tab -->`, labels separated by `|`;
-`version_note()`.
-
-**Blocks a product may override, and nothing else:** `head_extra`, `header_extra`, `home_hero`, `footer_extra`.
-
-## State tokens
-
-Status chips take four pairs of colours, each a text and a background colour: `--os-state-ok-fg` and
-`--os-state-ok-bg`, then `busy`, `bad` and `off` in the same way. `ok` is for a thing that works, `busy`
-for a thing that is changing or waiting, `bad` for a failure, and `off` for every other state. Each pair
-passes 4.5:1, light and dark. Show the state's word with the colour, never the colour alone.
-
-## Application tokens
-
-An application's layout (the OpenSeat dashboard) takes its own tokens, in the same three blocks: page,
-card, sunk and tint colours, ink, muted ink and lines (`--os-app-*`; `--os-app-edge` is the border of a
-field, at 3:1); a dark sidebar (`--os-side-*`); a log that is dark in both schemes (`--os-log-*`); eight
-pairs for tiles (`--os-tile-0-bg` and `-fg` to `--os-tile-7-*`) and a shadow (`--os-shadow`). Text pairs
-pass 4.5:1.
+An application that is not a Zola site may copy `static/tokens.css` from a release; its state and
+application tokens are made for that.
 
 ## Checks
 
 The checks need Node 22. The browser checks need Playwright 1.63 and its Chromium.
 
 ```bash
-node --test checks/*.test.mjs           # the contrast tests
+node --test checks/*.test.mjs           # the contrast tests, and CONTRACT.md against the files
 node checks/contrast.mjs                # every colour pair of the tokens
 node checks/contrast.mjs --main-website <style.scss>   # the tokens against the main website's
 checks/site.sh <path to zola>           # builds sample/ and checks its structure

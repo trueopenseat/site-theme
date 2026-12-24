@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+- `CONTRACT.md` lists what a product may rely on: the tokens, the configuration and front matter keys, `data/build.toml`, the shortcodes, the blocks and what the scripts keep and fetch. From this release, removing or renaming any of them is a major version, a new one a minor, a fix a patch. A test compares it with the theme's files.
+- A product that sets only `accent_dark` gets its `accent.css` linked too.
+- No token is added, removed or changed since 0.3.0.
+
 ## 0.3.0
 
 - Tokens for an application's layout: the page and card colours (`--os-app-*`), the dark sidebar (`--os-side-*`), a dark log that is the same in both schemes (`--os-log-*`), eight pairs for tiles (`--os-tile-0-*` to `--os-tile-7-*`) and a shadow (`--os-shadow`). Each text pair has a contrast row of at least 4.5, and the border of a field (`--os-app-edge`) one of 3. The other tokens keep their values.
