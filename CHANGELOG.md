@@ -4,6 +4,8 @@
 
 - `CONTRACT.md` lists what a product may rely on: the tokens, the configuration and front matter keys, `data/build.toml`, the shortcodes, the blocks and what the scripts keep and fetch. From this release, removing or renaming any of them is a major version, a new one a minor, a fix a patch. A test compares it with the theme's files.
 - A product that sets only `accent_dark` gets its `accent.css` linked too.
+- A second sample product, `samples/second/`, with its own accent; the CI builds and checks both.
+- `contrast.mjs --write-accent` no longer writes an accent that fails its contrast.
 - No token is added, removed or changed since 0.3.0.
 
 ## 0.3.0

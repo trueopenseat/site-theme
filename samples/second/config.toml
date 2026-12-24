@@ -1,0 +1,38 @@
+# A second product on the same theme: another name, no pronunciation, its own accent, no build data.
+# It differs from sample/ only by the files in this directory.
+base_url = "https://docs.example.test/dev/"
+title = "Registry"
+description = "A second sample site for the site theme, with its own accent."
+theme = "site-theme"
+default_language = "en"
+build_search_index = false
+generate_feeds = false
+compile_sass = false
+
+[link_checker]
+internal_level = "error"
+
+[markdown]
+smart_punctuation = false
+
+[markdown.highlighting]
+style = "class"
+theme = "github-light"
+
+[extra]
+product = "Sample Registry"
+product_label = "Registry docs"
+# static/accent.css is written from these two; see CONTRACT.md.
+accent_light = "#0a5a8a"
+accent_dark = "#7ec3f0"
+repository = "https://docs.example.test/registry-source/"
+licence = "Apache-2.0"
+owner = "trueseat"
+products = [
+  { name = "Sample Hub", url = "https://docs.example.test/hub/" },
+  { name = "Sample Registry", url = "https://docs.example.test/registry/" },
+]
+entry_points = [
+  { title = "Install", path = "@/start/install.md", text = "Start a registry and push a first package." },
+  { title = "Limits", path = "@/reference/limits.md", text = "How large a package may be." },
+]

@@ -1,0 +1,7 @@
+# The second sample with a dark accent that is too dark; its light accent passes.
+title = "Registry"
+
+[extra]
+product = "Sample Registry"
+accent_light = "#0a5a8a"
+accent_dark = "#2f5f86"

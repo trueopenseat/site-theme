@@ -1,0 +1,4 @@
+/* Written by checks/contrast.mjs --write-accent. */
+:root{--os-accent:#0a5a8a;--os-link:#0a5a8a;--os-focus:#0a5a8a;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--os-accent:#7ec3f0;--os-link:#7ec3f0;--os-focus:#7ec3f0;}}
+:root[data-theme="dark"]{--os-accent:#7ec3f0;--os-link:#7ec3f0;--os-focus:#7ec3f0;}

@@ -51,23 +51,33 @@ jobs:
           node --test checks/*.test.mjs
           node checks/contrast.mjs
 
-      - name: Structure of the sample
-        run: checks/site.sh zola
-
-      - name: Build the sample
-        run: zola --root sample build --base-url "${CHECK_ROOT}dev/" --output-dir "$PWD/sample/public" --force
-
-      - name: Index the sample
-        run: pagefind --site sample/public
-
-      - name: Check the links of the sample
+      - name: Structure of the samples
         run: |
-          out="$PWD/sample/public"
-          lychee --offline --no-progress \
-            --remap "^${CHECK_ROOT}dev/ file://$out/" \
-            --index-files index.html --include-fragments \
-            --exclude "^${CHECK_ROOT}" \
-            "$out"/*.html "$out"/*/*.html "$out"/*/*/*.html
+          checks/site.sh zola
+          checks/site.sh --sample samples/second zola
+
+      - name: Build the samples
+        run: |
+          for s in sample samples/second; do
+            zola --root "$s" build --base-url "${CHECK_ROOT}dev/" --output-dir "$PWD/$s/public" --force
+          done
+
+      - name: Index the samples
+        run: |
+          for s in sample samples/second; do
+            pagefind --site "$s/public"
+          done
+
+      - name: Check the links of the samples
+        run: |
+          for s in sample samples/second; do
+            out="$PWD/$s/public"
+            lychee --offline --no-progress \
+              --remap "^${CHECK_ROOT}dev/ file://$out/" \
+              --index-files index.html --include-fragments \
+              --exclude "^${CHECK_ROOT}" \
+              "$out"/*.html "$out"/*/*.html "$out"/*/*/*.html
+          done
 
       - name: Install Playwright
         run: |
@@ -75,12 +85,17 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Behaviour
-        run: NODE_PATH="$(npm root -g)" ZOLA="$(command -v zola)" node checks/behaviour.mjs
+        run: |
+          export NODE_PATH="$(npm root -g)" ZOLA="$(command -v zola)"
+          node checks/behaviour.mjs
+          node checks/behaviour.mjs --sample samples/second
 
       - name: Accessibility
         run: |
           NODE_PATH="$(npm root -g)" node checks/a11y.mjs --root "$CHECK_ROOT" --dir sample/public \
             --pages dev/,dev/start/install/,dev/start/long/,dev/start/generated/,dev/start/systems/,dev/reference/hub-toml/,dev/404.html
+          NODE_PATH="$(npm root -g)" node checks/a11y.mjs --root "$CHECK_ROOT" --dir samples/second/public \
+            --pages dev/,dev/start/,dev/start/install/,dev/reference/limits/,dev/404.html
 
       - name: Screenshots
         run: |

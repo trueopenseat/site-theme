@@ -1,6 +1,7 @@
 // Behaviour checks of the theme, in a real browser. Run from the repository root after building
 // the sample into sample/public (see README.md):
-//   NODE_PATH="$(npm root -g)" node checks/behaviour.mjs [--dir <built site>]
+//   NODE_PATH="$(npm root -g)" node checks/behaviour.mjs [--sample <sample>] [--dir <built site>]
+// <sample> is sample (the default) or samples/second.
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -13,13 +14,35 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const here = dirname(fileURLToPath(import.meta.url));
-const argDir = process.argv.indexOf("--dir");
-const dir = argDir > 0 ? resolve(process.argv[argDir + 1]) : join(here, "../sample/public");
+const arg = (name, fallback) => {
+  const i = process.argv.indexOf(name);
+  return i < 0 ? fallback : process.argv[i + 1];
+};
+// What each sample shows where both have the same feature.
+const SAMPLES = {
+  sample: {
+    code: "cargo build -p openseat-hub", query: "init-admin", found: "/start/install/",
+    products: "OpenSeat Hub|OpenSeat Registry", h1: "True Open Seat Hub", cards: 3, newest: 1,
+  },
+  "samples/second": {
+    code: "sample-registry serve", query: "sample-registry", found: "/start/install/",
+    products: "Sample Hub|Sample Registry", h1: "Sample Registry", cards: 2, newest: 0,
+  },
+};
+const sample = arg("--sample", "sample").replace(/\/$/, "");
+const want = SAMPLES[sample];
+if (!want) {
+  console.error(`there are no checks for ${sample}; --sample is one of ${Object.keys(SAMPLES).join(", ")}`);
+  process.exit(2);
+}
+const dir = resolve(arg("--dir", join(here, "..", sample, "public")));
 const fixtures = join(here, "fixtures");
 const INSTALL = `${CHECK_ROOT}dev/start/install/`;
 
 const checks = [];
-const check = (name, fn) => checks.push([name, fn]);
+// A check runs on the first sample; one marked BOTH runs on each sample, SECOND only on the second.
+const FIRST = ["sample"], SECOND = ["samples/second"], BOTH = [...FIRST, ...SECOND];
+const check = (name, fn, on = FIRST) => { if (on.includes(sample)) checks.push([name, fn]); };
 const expect = (cond, detail) => { if (!cond) throw new Error(detail); };
 const eq = (a, b, what) => expect(a === b, `${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`);
 
@@ -57,7 +80,7 @@ check("the scheme button cycles auto, light and dark and keeps the choice", asyn
   s = await state();
   eq(s.theme, null, "data-theme after three clicks"); eq(s.text, "auto", "text"); eq(s.stored, null, "stored");
   await context.close();
-});
+}, BOTH);
 
 check("copy says Copied in text", async () => {
   const { page, context } = await visit(INSTALL);
@@ -67,10 +90,10 @@ check("copy says Copied in text", async () => {
   await btn.click();
   await page.waitForFunction(() => document.querySelector(".code .copy").textContent === "Copied");
   const clip = await page.evaluate(() => navigator.clipboard.readText());
-  expect(clip.startsWith("cargo build -p openseat-hub"), `clipboard holds ${JSON.stringify(clip.slice(0, 40))}`);
+  expect(clip.startsWith(want.code), `clipboard holds ${JSON.stringify(clip.slice(0, 40))}`);
   await page.waitForFunction(() => document.querySelector(".code .copy").textContent === "Copy", null, { timeout: 4000 });
   await context.close();
-});
+}, BOTH);
 
 check("the menu opens the sidebar below 800 px", async () => {
   const { page, context } = await visit(INSTALL, { width: 375 });
@@ -81,7 +104,7 @@ check("the menu opens the sidebar below 800 px", async () => {
   expect(await page.locator("#sidebar").isVisible(), "the sidebar is hidden after the click");
   eq(await btn.getAttribute("aria-expanded"), "true", "aria-expanded after");
   await context.close();
-});
+}, BOTH);
 
 check("a wide table is a named region a keyboard can reach", async () => {
   const { page, context } = await visit(`${CHECK_ROOT}dev/start/long/`, { width: 320 });
@@ -146,10 +169,10 @@ check("a callout says its kind in words", async () => {
 
 check("search finds the install page from a command", async () => {
   const { page, context } = await visit(`${CHECK_ROOT}dev/`);
-  await page.locator("#q").fill("init-admin");
+  await page.locator("#q").fill(want.query);
   await page.waitForSelector("#search-results a");
   const first = await page.locator("#search-results a").first().getAttribute("href");
-  expect(first.endsWith("/start/install/"), `the first result is ${first}`);
+  expect(first.endsWith(want.found), `the first result is ${first}`);
   expect(/^\d+ results?$/.test((await page.locator("#search-status").textContent()).trim()), "the live region has no count");
   await page.keyboard.press("ArrowDown");
   expect(await page.evaluate(() => document.activeElement.closest("#search-results") !== null), "ArrowDown did not reach the results");
@@ -157,7 +180,7 @@ check("search finds the install page from a command", async () => {
   eq(await page.locator("#q").inputValue(), "", "field after Escape");
   expect(!(await page.locator("#search-results").isVisible()), "the list is still shown after Escape");
   await context.close();
-});
+}, BOTH);
 
 check("search works at 320 px with the keyboard alone", async () => {
   const { page, context } = await visit(`${CHECK_ROOT}dev/start/long/`, { width: 320 });
@@ -204,7 +227,7 @@ check("Enter in the search field keeps the query", async () => {
   await page.waitForTimeout(300);
   eq(page.url(), INSTALL, "location"); eq(await page.locator("#q").inputValue(), "zzzzqqq", "query");
   await context.close();
-});
+}, BOTH);
 
 check("a subsection appears in the sidebar and the pager walks to it", async () => {
   const { page, context } = await visit(`${CHECK_ROOT}dev/project/about/`);
@@ -235,17 +258,46 @@ check("the products menu lists the other products", async () => {
   const { page, context } = await visit(INSTALL);
   await page.locator(".products summary").click();
   const names = await page.locator(".products a").allTextContents();
-  eq(names.join("|"), "OpenSeat Hub|OpenSeat Registry", "products");
+  eq(names.join("|"), want.products, "products");
   await context.close();
-});
+}, BOTH);
 
 check("the landing page shows entry points and the newest changes", async () => {
   const { page, context } = await visit(`${CHECK_ROOT}dev/`);
-  eq(await page.locator(".card").count(), 3, "cards");
-  eq(await page.locator("h1").textContent(), "True Open Seat Hub", "h1");
-  expect(((await page.locator("#newest-changes").count()) === 1), "no Newest changes");
+  eq(await page.locator(".card").count(), want.cards, "cards");
+  eq(await page.locator("h1").textContent(), want.h1, "h1");
+  eq(await page.locator("#newest-changes").count(), want.newest, "Newest changes");
   await context.close();
-});
+}, BOTH);
+
+check("the product's accent colours the links and the focus ring, in each scheme", async () => {
+  const colours = async (page) => {
+    await page.locator("article .callout a").first().focus();
+    return page.evaluate(() => {
+      const link = getComputedStyle(document.querySelector("article .callout a"));
+      return { link: link.color, edge: getComputedStyle(document.querySelector(".callout.note")).borderLeftColor, ring: link.outlineColor };
+    });
+  };
+  const light = "rgb(10, 90, 138)", dark = "rgb(126, 195, 240)";
+  for (const [scheme, stored, colour] of [["light", null, light], ["dark", null, dark], ["light", "dark", dark], ["dark", "light", light]]) {
+    const { page, context } = await visit(INSTALL, { scheme });
+    if (stored) {
+      await page.evaluate((v) => localStorage.setItem("os-theme", v), stored);
+      await page.reload();
+    }
+    const c = await colours(page);
+    const at = `system ${scheme}, chosen ${stored || "auto"}`;
+    eq(c.link, colour, `link, ${at}`); eq(c.edge, colour, `callout edge, ${at}`); eq(c.ring, colour, `focus ring, ${at}`);
+    await context.close();
+  }
+}, SECOND);
+
+check("a product with no pronunciation and no build data shows neither", async () => {
+  const { page, context } = await visit(INSTALL);
+  eq((await page.locator(".wordmark").textContent()).replace(/\s+/g, " ").trim(), "Registry Registry docs", "wordmark");
+  eq(await page.locator(".wordmark-ipa, .version-switch, .crumbs .status").count(), 0, "pronunciation, switcher and version");
+  await context.close();
+}, SECOND);
 
 try {
   browser = await chromium.launch();

@@ -146,7 +146,7 @@ In the product's `config.toml`. No key is required.
 | `entry_points` | list of `{ title, path, text }` | none | Cards of the landing page; `path` is like `@/start/install.md`. |
 
 **The accent.** With either accent key, every page links `accent.css`, which the product must have in its
-`static/`. This writes it, and exits 1 when a colour pair fails its contrast:
+`static/`. This writes it; when a colour pair fails its contrast it exits 1 and writes nothing:
 
 ```bash
 node checks/contrast.mjs --config <config.toml> --write-accent <product>/static/accent.css

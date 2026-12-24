@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -71,4 +71,21 @@ test("--write-accent writes the product's accent file", () => {
   const css = readFileSync(out, "utf8");
   assert.match(css, /--os-accent:#0a5a8a/);
   assert.match(css, /data-theme="dark"\]\{--os-accent:#7ec3f0/);
+});
+
+test("the second sample's weak accent is refused and not written", () => {
+  const out = join(mkdtempSync(join(tmpdir(), "weak-")), "accent.css");
+  const r = run("--config", join(root, "checks/fixtures/second-weak.toml"), "--write-accent", out);
+  assert.equal(r.status, 1);
+  // Only the dark accent is weak.
+  assert.match(r.stderr, /accent\/bg dark: \d\.\d\d is under 4\.5/);
+  assert.match(r.stderr, /accent\/surface dark/);
+  assert.match(r.stderr, /on-accent\/accent dark/);
+  assert.doesNotMatch(r.stderr, / light: /);
+  assert.ok(!existsSync(out), "a refused accent was written");
+});
+
+test("the second sample's accent passes", () => {
+  const r = run("--config", join(root, "samples/second/config.toml"));
+  assert.equal(r.status, 0, r.stderr);
 });

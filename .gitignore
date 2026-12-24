@@ -1,3 +1,5 @@
 sample/public/
 node_modules/
 sample/static/
+samples/second/public/
+samples/second/static/giallo.css

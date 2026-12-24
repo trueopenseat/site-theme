@@ -162,8 +162,6 @@ async function main() {
       }
       for (const t of ["accent", "link", "focus"]) tokens[scheme].set(t, flat[key].toLowerCase());
     }
-    const w = opt("--write-accent");
-    if (w) writeFileSync(w, accentCss(tokens.light.get("accent"), tokens.dark.get("accent")));
   }
 
   const { failures, lines } = checkPairs(tokens, pairs);
@@ -175,6 +173,9 @@ async function main() {
     console.error(`FAIL ${f}`);
     bad = true;
   }
+  // A refused accent is not written.
+  const w = opt("--write-accent");
+  if (cfg && w && !bad) writeFileSync(w, accentCss(tokens.light.get("accent"), tokens.dark.get("accent")));
 
   const mw = opt("--main-website");
   if (mw) {
